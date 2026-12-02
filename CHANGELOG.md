@@ -2,6 +2,19 @@
 
 All notable changes to `filament-edit-profile` will be documented in this file.
 
+## v3.0.5 - 2026-12-02
+
+### What's Changed
+
+#### Bug Fixes
+
+- **Browser sessions on any session driver**: The browser sessions form is no longer hidden when `session.driver` is not `database`. The session list is replaced by a notice and the "Log Out Other Browser Sessions" action stays available (requires `AuthenticateSession` on the panel). `getShouldShowBrowserSessionsForm()` no longer mutates the plugin state. (ported from upstream)
+- **Configured locale and theme color columns**: The profile form fields and redirect checks now use `locale_column` and `theme_color_column` instead of hardcoded `locale` and `theme_color`. (ported from upstream)
+
+#### Other
+
+- CI runs tests on `main` with PHP 8.4 / Laravel 13; `require-dev` allows testbench `^11` and Pest `^5`; PHPStan baseline regenerated.
+
 ## v3.0.4 - 2026-12-02
 
 ### What's Changed
