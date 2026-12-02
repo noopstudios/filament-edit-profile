@@ -67,13 +67,25 @@ parameters:
 			path: src/Livewire/EditProfileForm.php
 
 		-
-			message: '#^Call to an undefined method Filament\\Contracts\\Plugin\:\:getAvatarDirectory\(\)\.$#'
+			message: '#^Call to an undefined method Filament\\Contracts\\Plugin\:\:getAvatarCollection\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Livewire/EditProfileForm.php
+
+		-
+			message: '#^Call to an undefined method Filament\\Contracts\\Plugin\:\:getAvatarDisk\(\)\.$#'
 			identifier: method.notFound
 			count: 1
 			path: src/Livewire/EditProfileForm.php
 
 		-
 			message: '#^Call to an undefined method Filament\\Contracts\\Plugin\:\:getAvatarRules\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Livewire/EditProfileForm.php
+
+		-
+			message: '#^Call to an undefined method Filament\\Contracts\\Plugin\:\:getAvatarVisibility\(\)\.$#'
 			identifier: method.notFound
 			count: 1
 			path: src/Livewire/EditProfileForm.php
@@ -93,7 +105,7 @@ parameters:
 		-
 			message: '#^Call to an undefined method Filament\\Contracts\\Plugin\:\:getShouldShowAvatarForm\(\)\.$#'
 			identifier: method.notFound
-			count: 2
+			count: 1
 			path: src/Livewire/EditProfileForm.php
 
 		-
@@ -145,55 +157,19 @@ parameters:
 			path: src/Livewire/SanctumTokens.php
 
 		-
-			message: '#^Call to an undefined method Filament\\Contracts\\Plugin\:\:getCanAccess\(\)\.$#'
-			identifier: method.notFound
+			message: '#^Access to an undefined property NoopStudios\\FilamentEditProfile\\Pages\\EditProfilePage\:\:\$form\.$#'
+			identifier: property.notFound
 			count: 1
 			path: src/Pages/EditProfilePage.php
 
 		-
-			message: '#^Call to an undefined method Filament\\Contracts\\Plugin\:\:getIcon\(\)\.$#'
-			identifier: method.notFound
+			message: '#^Method NoopStudios\\FilamentEditProfile\\Pages\\EditProfilePage\:\:getPlugin\(\) should return NoopStudios\\FilamentEditProfile\\FilamentEditProfilePlugin\|null but returns Filament\\Contracts\\Plugin\|null\.$#'
+			identifier: return.type
 			count: 1
 			path: src/Pages/EditProfilePage.php
 
 		-
-			message: '#^Call to an undefined method Filament\\Contracts\\Plugin\:\:getNavigationGroup\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: src/Pages/EditProfilePage.php
-
-		-
-			message: '#^Call to an undefined method Filament\\Contracts\\Plugin\:\:getNavigationLabel\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: src/Pages/EditProfilePage.php
-
-		-
-			message: '#^Call to an undefined method Filament\\Contracts\\Plugin\:\:getRegisteredCustomProfileComponents\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: src/Pages/EditProfilePage.php
-
-		-
-			message: '#^Call to an undefined method Filament\\Contracts\\Plugin\:\:getShouldRegisterNavigation\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: src/Pages/EditProfilePage.php
-
-		-
-			message: '#^Call to an undefined method Filament\\Contracts\\Plugin\:\:getSlug\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: src/Pages/EditProfilePage.php
-
-		-
-			message: '#^Call to an undefined method Filament\\Contracts\\Plugin\:\:getSort\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: src/Pages/EditProfilePage.php
-
-		-
-			message: '#^Call to an undefined method Filament\\Contracts\\Plugin\:\:getTitle\(\)\.$#'
-			identifier: method.notFound
+			message: '#^Parameter \#1 \$view of static method Filament\\Schemas\\Components\\View\:\:make\(\) expects view\-string, string given\.$#'
+			identifier: argument.type
 			count: 1
 			path: src/Pages/EditProfilePage.php
