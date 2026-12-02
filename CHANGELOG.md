@@ -2,6 +2,14 @@
 
 All notable changes to `filament-edit-profile` will be documented in this file.
 
+## v3.0.4 - 2026-12-02
+
+### What's Changed
+
+#### Bug Fixes
+
+- **Case-insensitive profile email**: The edit-profile email is lowercased before the `unique` check, the change-verification check and saving, when `config('fortify.lowercase_usernames')` is on (the default, also when Fortify is not installed). A case variant of another user's email is now a validation error instead of a database unique-index error, and changing only the case of your own email no longer sends a change-verification email.
+
 ## v3.0.2 - 2026-03-04
 
 ### Breaking Changes

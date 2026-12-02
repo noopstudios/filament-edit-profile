@@ -15,6 +15,8 @@ use Filament\Widgets\WidgetsServiceProvider;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Livewire\LivewireServiceProvider;
 use NoopStudios\FilamentEditProfile\FilamentEditProfileServiceProvider;
+use NoopStudios\FilamentEditProfile\Tests\Fixtures\AdminPanelProvider;
+use NoopStudios\FilamentEditProfile\Tests\Fixtures\User;
 use Orchestra\Testbench\TestCase as Orchestra;
 use RyanChandler\BladeCaptureDirective\BladeCaptureDirectiveServiceProvider;
 
@@ -45,12 +47,20 @@ class TestCase extends Orchestra
             TablesServiceProvider::class,
             WidgetsServiceProvider::class,
             FilamentEditProfileServiceProvider::class,
+            AdminPanelProvider::class,
         ];
+    }
+
+    protected function defineDatabaseMigrations()
+    {
+        $this->loadLaravelMigrations();
     }
 
     public function getEnvironmentSetUp($app)
     {
         config()->set('database.default', 'testing');
+        config()->set('app.key', 'base64:' . base64_encode(str_repeat('a', 32)));
+        config()->set('auth.providers.users.model', User::class);
 
         /*
         $migration = include __DIR__.'/../database/migrations/create_filament-edit-profile_table.php.stub';

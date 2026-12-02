@@ -15,6 +15,7 @@ use Filament\Support\Exceptions\Halt;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Str;
 use League\Uri\Components\Query;
 use NoopStudios\FilamentEditProfile\Concerns\HasUser;
 use Spatie\MediaLibrary\HasMedia;
@@ -79,6 +80,8 @@ class EditProfileForm extends BaseProfileForm
             ->email()
             ->required()
             ->hidden(! $plugin->getShouldShowEmailForm())
+            ->mutateStateForValidationUsing(fn (?string $state): ?string => $this->normalizeEmail($state))
+            ->dehydrateStateUsing(fn (?string $state): ?string => $this->normalizeEmail($state))
             ->unique($this->userClass, ignorable: $this->user);
 
         $components[] = Select::make('locale')
@@ -156,7 +159,7 @@ class EditProfileForm extends BaseProfileForm
 
     private function sendEmailChangeVerification(Authenticatable & Model $user, string $newEmail): void
     {
-        if ($user->getAttributeValue('email') === $newEmail) {
+        if ($this->normalizeEmail($user->getAttributeValue('email')) === $newEmail) {
             return;
         }
 
@@ -178,6 +181,19 @@ class EditProfileForm extends BaseProfileForm
         $this->getEmailChangeVerificationSentNotification($newEmail)?->send();
 
         $this->data['email'] = $user->getAttributeValue('email');
+    }
+
+    /**
+     * Lowercase emails like Fortify does for logins, so uniqueness and change
+     * checks are case-insensitive even on case-sensitive databases.
+     */
+    private function normalizeEmail(?string $email): ?string
+    {
+        if ($email === null || ! config('fortify.lowercase_usernames', true)) {
+            return $email;
+        }
+
+        return Str::lower($email);
     }
 
     private function getEmailChangeVerificationSentNotification(string $newEmail): ?FilamentNotification
